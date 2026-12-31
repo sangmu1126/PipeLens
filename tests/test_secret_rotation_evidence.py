@@ -30,7 +30,8 @@ def compile_valid(observation: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def inventory_item(observation: dict[str, Any], name: str) -> dict[str, Any]:
-    return next(item for item in observation["inventory"] if item["name"] == name)
+    inventory: list[dict[str, Any]] = observation["inventory"]
+    return next(item for item in inventory if item["name"] == name)
 
 
 def test_checked_in_example_passes_all_checks() -> None:
